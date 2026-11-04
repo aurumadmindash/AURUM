@@ -6,7 +6,7 @@ import prisma from '../config/database'
 import { authenticate, AuthRequest } from '../middleware/auth'
 import { requireRole } from '../middleware/roleCheck'
 import { sendNewInboxMessageAlert, sendThreadedReplyEmail } from '../services/emailService'
-import { findInboundThreadConversation, processIncomingResendEmail, verifyResendWebhookSignature } from '../services/inboundEmail'
+import { findInboundThreadConversation, processIncomingResendEmail, retrieveInboundAttachment, verifyResendWebhookSignature } from '../services/inboundEmail'
 
 const router = express.Router()
 const publicChatLimiter = rateLimit({
@@ -119,6 +119,49 @@ router.get('/conversations', authenticate, requireRole('ADMIN', 'COMMERCIAL_MANA
     res.status(500).json({ message: 'Server error' })
   }
 })
+
+router.get('/messages/:messageId/attachments/:attachmentId',
+  authenticate,
+  requireRole('ADMIN', 'COMMERCIAL_MANAGER'),
+  async (req: AuthRequest, res) => {
+    try {
+      const message = await prisma.emailMessage.findUnique({
+        where: { id: req.params.messageId },
+        select: { provider: true, providerMessageId: true, attachments: true },
+      })
+      if (!message || message.provider !== 'RESEND' || !message.providerMessageId) {
+        res.status(404).json({ message: 'Email attachment not found.' })
+        return
+      }
+
+      const attachmentExists = Array.isArray(message.attachments) && message.attachments.some((item) => (
+        item !== null
+        && typeof item === 'object'
+        && !Array.isArray(item)
+        && 'id' in item
+        && item.id === req.params.attachmentId
+      ))
+      if (!attachmentExists) {
+        res.status(404).json({ message: 'Email attachment not found.' })
+        return
+      }
+
+      const attachment = await retrieveInboundAttachment(message.providerMessageId, req.params.attachmentId)
+      const filename = attachment.filename.replace(/[\r\n"]/g, '_')
+      const encodedFilename = encodeURIComponent(filename).replace(/['()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`)
+      const contentType = attachment.contentType.split(';', 1)[0].trim().toLowerCase()
+      const inlineTypes = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'text/plain'])
+      res.setHeader('Content-Type', attachment.contentType)
+      res.setHeader('Content-Disposition', `${inlineTypes.has(contentType) ? 'inline' : 'attachment'}; filename="${filename.replace(/[^\x20-\x7E]/g, '_')}"; filename*=UTF-8''${encodedFilename}`)
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+      res.setHeader('Cache-Control', 'private, no-store')
+      res.send(attachment.data)
+    } catch (error) {
+      console.error('Failed to retrieve inbox attachment.', error)
+      res.status(502).json({ message: 'The attachment could not be retrieved from the email provider.' })
+    }
+  },
+)
 
 router.delete('/conversations',
   authenticate,

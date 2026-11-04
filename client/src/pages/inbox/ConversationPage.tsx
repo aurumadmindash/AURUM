@@ -1,13 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeft, Send, Paperclip } from 'lucide-react'
-import { getInboxConversation, markInboxConversationRead, replyToInboxConversation } from '../../api/inbox'
+import { getInboxAttachment, getInboxConversation, markInboxConversationRead, replyToInboxConversation } from '../../api/inbox'
 import Button from '../../components/ui/Button'
 import Textarea from '../../components/ui/Textarea'
+import type { EmailMessage } from '../../types'
 
 const schema = z.object({
   body: z.string().min(1, 'Reply is required'),
@@ -51,6 +52,7 @@ function getReplyErrorMessage(error: unknown) {
 export default function ConversationPage() {
   const { conversationId } = useParams<{ conversationId: string }>()
   const queryClient = useQueryClient()
+  const [attachmentError, setAttachmentError] = useState('')
 
   const { data: conversation, isLoading } = useQuery({
     queryKey: ['inboxConversation', conversationId],
@@ -91,6 +93,42 @@ export default function ConversationPage() {
     },
   })
 
+  const openAttachment = async (messageId: string, attachment: NonNullable<EmailMessage['attachments']>[number]) => {
+    const previewTab = window.open('about:blank', '_blank')
+    setAttachmentError('')
+    try {
+      const blob = await getInboxAttachment(messageId, attachment.id)
+      if (previewTab) {
+        previewTab.opener = null
+        const previewUrl = URL.createObjectURL(blob)
+        previewTab.location.href = previewUrl
+        window.setTimeout(() => URL.revokeObjectURL(previewUrl), 60_000)
+      } else {
+        setAttachmentError('Your browser blocked the preview window. Allow pop-ups for this site and try again.')
+      }
+    } catch (error) {
+      previewTab?.close()
+      setAttachmentError(getReplyErrorMessage(error))
+    }
+  }
+
+  const downloadAttachment = async (messageId: string, attachment: NonNullable<EmailMessage['attachments']>[number]) => {
+    setAttachmentError('')
+    try {
+      const blob = await getInboxAttachment(messageId, attachment.id)
+      const downloadUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = attachment.filename || 'email-attachment'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000)
+    } catch (error) {
+      setAttachmentError(getReplyErrorMessage(error))
+    }
+  }
+
   if (isLoading || !conversation) {
     return <div className="max-w-4xl p-4">Loading conversation…</div>
   }
@@ -130,10 +168,26 @@ export default function ConversationPage() {
                 {!!message.attachments?.length && (
                   <ul className={`mt-3 space-y-2 border-t pt-3 text-xs ${message.direction === 'OUTBOUND' ? 'border-white/15' : 'border-slate-100'}`}>
                     {message.attachments.map((attachment) => (
-                      <li key={attachment.id} className="flex items-center gap-2">
+                      <li key={attachment.id} className="flex flex-wrap items-center gap-2">
                         <Paperclip className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate">{attachment.filename || 'Unnamed attachment'}</span>
+                        <span className="min-w-0 flex-1 truncate">{attachment.filename || 'Unnamed attachment'}</span>
                         <span className="shrink-0 opacity-70">{Math.ceil(attachment.size / 1024)} KB</span>
+                        { /^(application\/pdf|image\/(jpeg|png|gif|webp)$|text\/plain$)/i.test(attachment.content_type.split(';', 1)[0].trim()) && (
+                          <button
+                            type="button"
+                            onClick={() => openAttachment(message.id, attachment)}
+                            className={`rounded-md px-2 py-1 font-semibold ${message.direction === 'OUTBOUND' ? 'bg-white/10 hover:bg-white/20' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                          >
+                            Open
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => downloadAttachment(message.id, attachment)}
+                          className={`rounded-md px-2 py-1 font-semibold ${message.direction === 'OUTBOUND' ? 'bg-white/10 hover:bg-white/20' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                        >
+                          Download
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -154,6 +208,7 @@ export default function ConversationPage() {
         </div>
         {replyMutation.isSuccess && <p className="text-sm text-green-600">Reply sent successfully.</p>}
         {replyMutation.isError && <p role="alert" className="text-sm text-red-600">{getReplyErrorMessage(replyMutation.error)}</p>}
+        {attachmentError && <p role="alert" className="text-sm text-red-600">{attachmentError}</p>}
       </form>
     </div>
   )

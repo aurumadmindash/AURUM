@@ -80,7 +80,7 @@ export default function LandingPage() {
           <div><div className="font-display text-[17px] font-extrabold tracking-[.13em]">AURUM</div><div className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.28em] text-white/55">Project Controls</div></div>
         </Link>
         <nav className="hidden items-center gap-7 text-[13px] font-medium text-white/75 lg:flex"><a className="transition hover:text-amber-300" href="#services">Services</a><a className="transition hover:text-amber-300" href="#how">How it works</a><a className="transition hover:text-amber-300" href="#pricing">Pricing</a><a className="transition hover:text-amber-300" href="#deliverables">Sample deliverables</a><Link className="transition hover:text-amber-300" to="/about">About Aurum</Link><a className="transition hover:text-amber-300" href="#contact">Contact</a></nav>
-        <div className="hidden items-center gap-4 sm:flex"><span className="hidden text-xs text-white/50 xl:block">Estimating · Quantity surveying · Commercial</span><Link to="/request-quote" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-navy-900 transition hover:-translate-y-0.5 hover:bg-amber-300">Send your drawings <ArrowUpRight size={15}/></Link></div>
+        <div className="hidden items-center gap-4 sm:flex"><Link to="/request-quote" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-navy-900 transition hover:-translate-y-0.5 hover:bg-amber-300">Send your drawings <ArrowUpRight size={15}/></Link></div>
         <button type="button" className="rounded-lg border border-white/15 p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="mobile-navigation">{open ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
       {open && <div id="mobile-navigation" className="absolute inset-x-0 top-full max-h-[calc(100svh-77px)] overflow-y-auto border-t border-white/10 bg-navy-900 px-5 py-5 lg:hidden"><nav className="grid gap-4 text-sm font-semibold"><a href="#services" onClick={() => setOpen(false)}>Services</a><a href="#how" onClick={() => setOpen(false)}>How it works</a><a href="#pricing" onClick={() => setOpen(false)}>Pricing</a><a href="#deliverables" onClick={() => setOpen(false)}>Sample deliverables</a><Link to="/about" onClick={() => setOpen(false)}>About Aurum</Link><a href="#contact" onClick={() => setOpen(false)}>Contact</a><Link to="/request-quote" className="mt-1 rounded-lg bg-amber-400 px-4 py-3 text-center text-navy-900">Send your drawings <ArrowRight className="ml-2 inline" size={16}/></Link></nav></div>}
@@ -115,7 +115,19 @@ export default function LandingPage() {
             <div className="absolute -bottom-8 -left-8 max-w-[225px] rounded-xl border border-white/15 bg-white p-4 text-navy-900 shadow-2xl"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.15em] text-slate-500"><Clock3 size={13}/> When workload peaks</div><div className="mt-2 text-sm font-bold leading-5">Add capacity without another full-time hire.</div></div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-navy-900/55 backdrop-blur-sm"><div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-4 text-[10px] font-bold uppercase tracking-[.16em] text-white/55 sm:px-8 lg:px-10"><span>Quantity take-offs</span><span className="hidden text-amber-300/70 sm:block">✳</span><span>Construction estimating</span><span className="hidden text-amber-300/70 sm:block">✳</span><span>Tender support</span><span className="hidden text-amber-300/70 sm:block">✳</span><span>Commercial support</span></div></div>
+        <div className="absolute bottom-0 left-0 right-0 h-[68px] overflow-hidden border-t border-white/10 bg-navy-900/55 backdrop-blur-sm sm:h-[76px]" role="region" aria-label="Aurum services">
+          <span className="sr-only">Quantity take-offs, construction estimating, tender support, and commercial support.</span>
+          <div className="landing-services-track flex h-full flex-row" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex h-[68px] w-max shrink-0 items-center justify-start gap-3 px-4 text-center text-[9px] font-bold uppercase tracking-[.04em] text-white/70 sm:h-[76px] sm:w-[max(100vw,1400px)] sm:justify-around sm:px-8 sm:text-[10px] sm:tracking-[.16em] lg:px-10">
+                <span className="whitespace-nowrap">Quantity take-offs</span><span className="whitespace-nowrap text-amber-300/70">✳</span>
+                <span className="whitespace-nowrap">Construction estimating</span><span className="whitespace-nowrap text-amber-300/70">✳</span>
+                <span className="whitespace-nowrap">Tender support</span><span className="whitespace-nowrap text-amber-300/70">✳</span>
+                <span className="whitespace-nowrap">Commercial support</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="services" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:px-10 lg:py-28">

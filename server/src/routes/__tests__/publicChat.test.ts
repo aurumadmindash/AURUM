@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
   findConversationById: vi.fn(),
   sendReply: vi.fn(),
   findInboundThread: vi.fn(),
+  findEmailMessage: vi.fn(),
+  getReceivedAttachment: vi.fn(),
 }))
 
 vi.mock('../../config/database', () => ({
@@ -27,7 +29,11 @@ vi.mock('../../config/database', () => ({
       update: mocks.updateConversation,
       deleteMany: mocks.deleteConversations,
     },
-    emailMessage: { create: mocks.createMessage, deleteMany: mocks.deleteMessages },
+    emailMessage: {
+      create: mocks.createMessage,
+      deleteMany: mocks.deleteMessages,
+      findUnique: mocks.findEmailMessage,
+    },
     user: { findUnique: mocks.findUser },
     $transaction: mocks.transaction,
   },
@@ -52,6 +58,7 @@ vi.mock('../../services/emailService', () => ({
 vi.mock('../../services/inboundEmail', () => ({
   findInboundThreadConversation: mocks.findInboundThread,
   processIncomingResendEmail: vi.fn(),
+  retrieveInboundAttachment: mocks.getReceivedAttachment,
   verifyResendWebhookSignature: vi.fn(),
 }))
 
@@ -85,6 +92,12 @@ beforeEach(() => {
   mocks.deleteConversations.mockResolvedValue({ count: 1 })
   mocks.deleteMessages.mockResolvedValue({ count: 4 })
   mocks.findInboundThread.mockResolvedValue(null)
+  mocks.findEmailMessage.mockResolvedValue(null)
+  mocks.getReceivedAttachment.mockResolvedValue({
+    data: Buffer.from('sample PDF'),
+    contentType: 'application/pdf',
+    filename: 'scope.pdf',
+  })
   mocks.sendReply.mockResolvedValue({ messageId: 'outbound-1', accepted: ['alex@example.com'], rejected: [] })
   mocks.transaction.mockImplementation(async (callback: (transaction: unknown) => Promise<unknown>) => callback({
     emailMessage: { deleteMany: mocks.deleteMessages },
@@ -176,6 +189,37 @@ describe('website chat replies', () => {
       projectId: null,
       subject: 'Chat with Alex',
       messages: [{ senderEmail: 'alex@example.com', messageIdHeader: null, references: null }],
+    })
+  })
+
+  describe('inbox email attachments', () => {
+    it('serves a stored Resend attachment through the authenticated route', async () => {
+      mocks.findEmailMessage.mockResolvedValue({
+        provider: 'RESEND',
+        providerMessageId: 'received-email-1',
+        attachments: [{ id: 'attachment-1', filename: 'scope.pdf' }],
+      })
+
+      const response = await fetch(`${origin}/inbox/messages/message-1/attachments/attachment-1`)
+
+      expect(response.status).toBe(200)
+      expect(response.headers.get('content-type')).toBe('application/pdf')
+      expect(response.headers.get('content-disposition')).toContain('inline')
+      expect(await response.text()).toBe('sample PDF')
+      expect(mocks.getReceivedAttachment).toHaveBeenCalledWith('received-email-1', 'attachment-1')
+    })
+
+    it('does not fetch an attachment that is not listed on the stored message', async () => {
+      mocks.findEmailMessage.mockResolvedValue({
+        provider: 'RESEND',
+        providerMessageId: 'received-email-1',
+        attachments: [{ id: 'different-attachment', filename: 'scope.pdf' }],
+      })
+
+      const response = await fetch(`${origin}/inbox/messages/message-1/attachments/attachment-1`)
+
+      expect(response.status).toBe(404)
+      expect(mocks.getReceivedAttachment).not.toHaveBeenCalled()
     })
   })
 

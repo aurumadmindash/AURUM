@@ -23,6 +23,42 @@ type ReceivedEmail = {
   }>
 }
 
+export async function retrieveInboundAttachment(emailId: string, attachmentId: string): Promise<{
+  data: Buffer
+  contentType: string
+  filename: string
+}> {
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY is not configured.')
+  }
+
+  const resend = new Resend(apiKey)
+  const { data: attachment, error } = await resend.emails.receiving.attachments.get({ emailId, id: attachmentId })
+  if (error) {
+    throw new Error(`Resend could not retrieve received attachment (${error.statusCode}).`)
+  }
+  if (!attachment?.download_url) {
+    throw new Error('Resend returned no download URL for the received attachment.')
+  }
+
+  const downloadUrl = new URL(attachment.download_url)
+  if (downloadUrl.protocol !== 'https:') {
+    throw new Error('Resend returned an insecure attachment URL.')
+  }
+
+  const response = await fetch(downloadUrl, { redirect: 'error', signal: AbortSignal.timeout(20000) })
+  if (!response.ok) {
+    throw new Error(`Resend attachment download failed (${response.status}).`)
+  }
+
+  return {
+    data: Buffer.from(await response.arrayBuffer()),
+    contentType: attachment.content_type || 'application/octet-stream',
+    filename: attachment.filename || 'email-attachment',
+  }
+}
+
 async function retrieveReceivedEmail(emailId: string): Promise<ReceivedEmail> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {

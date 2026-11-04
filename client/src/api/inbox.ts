@@ -10,6 +10,26 @@ export const getInboxUnreadCount = () => api.get<{ count: number }>('/inbox/unre
 
 export const getInboxConversation = (id: string) => api.get<EmailConversation>(`/inbox/conversations/${id}`).then((r) => r.data)
 
+export const getInboxAttachment = async (messageId: string, attachmentId: string) => {
+  try {
+    const response = await api.get<Blob>(
+      `/inbox/messages/${encodeURIComponent(messageId)}/attachments/${encodeURIComponent(attachmentId)}`,
+      { responseType: 'blob' },
+    )
+    return response.data
+  } catch (error) {
+    const responseData = (error as { response?: { data?: unknown } })?.response?.data
+    if (responseData instanceof Blob) {
+      let errorBody: { message?: string } | null = null
+      try {
+        errorBody = JSON.parse(await responseData.text()) as { message?: string }
+      } catch { /* Keep the original request error when the response is not JSON. */ }
+      if (errorBody?.message) throw new Error(errorBody.message)
+    }
+    throw error
+  }
+}
+
 export const deleteInboxConversation = (id: string, password: string) =>
   api.delete(`/inbox/conversations/${encodeURIComponent(id)}`, { data: { password } }).then((r) => r.data)
 
