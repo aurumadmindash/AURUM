@@ -290,7 +290,12 @@ export default function ProjectDetailPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-card">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-slate-700">Team Members</h3>
-          <span className="text-xs text-slate-400">{project.members?.length ?? 0} members</span>
+          <div className="flex items-center gap-2">
+            <div className="aurum-avatar-group" aria-hidden="true">
+              {project.members?.slice(0, 4).map(m => <span key={m.id} title={m.user.name}>{m.user.name.charAt(0).toUpperCase()}</span>)}
+            </div>
+            <span className="text-xs text-slate-400">{project.members?.length ?? 0} members</span>
+          </div>
         </div>
         <div className="divide-y divide-slate-50">
           {project.members?.map((m) => (

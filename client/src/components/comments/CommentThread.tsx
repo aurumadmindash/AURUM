@@ -49,12 +49,14 @@ function ReactionBar({ comment, onToggle }: { comment: Comment; onToggle: (emoji
             disabled={isCompleted}
             onClick={() => onToggle(emoji)}
             title={list.map((r) => r.user.name).join(', ')}
-            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-xs transition-colors ${
+            type="button"
+            aria-pressed={mine}
+            className={`aurum-reaction aurum-action inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-xs ${
               mine ? 'bg-gold-50 border-gold-200 text-gold-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
             } disabled:cursor-default`}
           >
             <span>{emoji}</span>
-            <span className="font-medium">{list.length}</span>
+            <span key={list.length} className="aurum-number font-medium">{list.length}</span>
           </button>
         )
       })}
@@ -64,14 +66,17 @@ function ReactionBar({ comment, onToggle }: { comment: Comment; onToggle: (emoji
           <button
             onClick={() => setPicking((v) => !v)}
             title="Add reaction"
-            className="p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            type="button"
+            aria-label="Add reaction"
+            aria-expanded={picking}
+            className="aurum-reaction-trigger aurum-action p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100"
           >
             <SmilePlus className="w-3.5 h-3.5" />
           </button>
           {picking && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setPicking(false)} />
-              <div className="absolute bottom-full left-0 mb-1 z-20 flex gap-0.5 bg-white border border-slate-200 rounded-full shadow-card-lg px-1.5 py-1">
+              <div className="aurum-reaction-menu absolute bottom-full left-0 mb-1 z-20 flex gap-0.5 bg-white border border-slate-200 rounded-full shadow-card-lg px-1.5 py-1">
                 {QUICK_REACTIONS.map((emoji) => (
                   <button
                     key={emoji}
@@ -162,7 +167,7 @@ export default function CommentThread({ targetType, targetId, title = 'Discussio
 
       <div className={compact ? 'space-y-4' : 'px-5 py-4 space-y-4'}>
         {isLoading ? (
-          <div className="space-y-3">{[1, 2].map((i) => <div key={i} className="h-12 rounded-lg bg-slate-100 animate-pulse" />)}</div>
+          <div className="space-y-3">{[1, 2].map((i) => <div key={i} className="h-12 rounded-lg bg-slate-100 aurum-skeleton" />)}</div>
         ) : comments.length === 0 ? (
           <p className="text-sm text-slate-400">
             No comments yet. {canComment ? 'Start the conversation below.' : ''}

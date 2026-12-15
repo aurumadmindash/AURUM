@@ -52,13 +52,13 @@ export default function DashboardPage() {
 
   if (isLoading) return (
     <div className="space-y-6 max-w-7xl">
-      <div className="h-9 w-64 rounded-lg bg-slate-100 animate-pulse" />
+      <div className="h-9 w-64 rounded-lg bg-slate-100 aurum-skeleton" />
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="h-24 rounded-xl bg-slate-100 animate-pulse" />)}
+        {[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="h-24 rounded-xl bg-slate-100 aurum-skeleton" />)}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 h-64 rounded-xl bg-slate-100 animate-pulse" />
-        <div className="h-64 rounded-xl bg-slate-100 animate-pulse" />
+        <div className="lg:col-span-2 h-64 rounded-xl bg-slate-100 aurum-skeleton" />
+        <div className="h-64 rounded-xl bg-slate-100 aurum-skeleton" />
       </div>
     </div>
   )
@@ -90,7 +90,7 @@ export default function DashboardPage() {
     <div className="space-y-6 max-w-7xl">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Commercial Dashboard</h1>
+          <h1 className="aurum-heading text-2xl font-bold text-navy-900">Commercial Dashboard</h1>
           <p className="text-sm text-slate-500 mt-0.5">Real-time project performance overview</p>
         </div>
         <div className="relative">
@@ -100,7 +100,7 @@ export default function DashboardPage() {
           {exportOpen && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setExportOpen(false)} />
-              <div className="absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-card-lg z-20 py-1.5">
+              <div className="aurum-menu absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-card-lg z-20 py-1.5">
                 {[
                   { icon: FileType, label: 'Contract Dossier - PDF', hint: 'Everything, for adjudication', fn: () => downloadReport(projectId!, 'dossier'), name: 'Contract dossier' },
                   { icon: FileType, label: 'Commercial Report - PDF', hint: 'Opens on any device', fn: () => downloadReport(projectId!, 'commercial'), name: 'Commercial report' },

@@ -15,5 +15,5 @@ export function Detail({ title, children }: { title: string; children: ReactNode
   return <div className="min-w-0"><dt className="text-xs font-semibold text-slate-500">{title}</dt><dd className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-slate-800">{children || 'Not supplied'}</dd></div>
 }
 export function Notice({ error, children }: { error?: boolean; children: ReactNode }) {
-  return <div role={error ? 'alert' : 'status'} className={`rounded-xl border p-4 text-sm leading-6 ${error ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>{children}</div>
+  return <div role={error ? 'alert' : 'status'} className={`rounded-xl border p-4 text-sm leading-6 ${error ? 'aurum-error' : 'aurum-reveal'} ${error ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>{children}</div>
 }

@@ -32,7 +32,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       onClick={() => navigate(`/projects/${project.id}/dashboard`)}
-      className="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-300 transition-all cursor-pointer p-5"
+      className="aurum-reveal aurum-tilt bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-gold-300 cursor-pointer p-5"
     >
       <div className="flex items-start justify-between mb-3">
         <div className="w-10 h-10 rounded-lg bg-navy-900 flex items-center justify-center shrink-0">
@@ -95,7 +95,7 @@ export default function ProjectsPage() {
     <div className="max-w-6xl">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-navy-900">Projects</h1>
+          <h1 className="aurum-heading text-2xl font-bold text-navy-900">Projects</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             {activeProjects.length} active project{activeProjects.length !== 1 ? 's' : ''}
             {completedProjects.length > 0 && ` · ${completedProjects.length} completed`}
@@ -106,7 +106,7 @@ export default function ProjectsPage() {
 
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => <div key={i} className="h-40 rounded-xl bg-slate-100 animate-pulse" />)}
+          {[1, 2, 3].map((i) => <div key={i} className="h-40 rounded-xl bg-slate-100 aurum-skeleton" />)}
         </div>
       ) : projects.length === 0 ? (
         <EmptyState title="No projects yet" description={canCreate ? 'Create your first NEC project to get started.' : 'Projects you are invited to will appear here.'} action={canCreate ? <Button icon={<Plus className="w-4 h-4" />} onClick={() => setModalOpen(true)}>New Project</Button> : undefined} />

@@ -27,7 +27,7 @@ function NavItem({ to, icon: Icon, label, end = false, onClose, badge }: { to: s
         <>
           <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-brand-green' : ''}`} />
           <span>{label}</span>
-          {!!badge && <span className="ml-auto min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">{badge > 99 ? '99+' : badge}</span>}
+          {!!badge && <span className="ml-auto min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center"><span key={badge} className="aurum-number">{badge > 99 ? '99+' : badge}</span></span>}
           {isActive && !badge && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-brand-green" />}
         </>
       )}

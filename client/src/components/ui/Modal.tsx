@@ -30,7 +30,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }: M
         onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
       />
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className={`relative bg-white rounded-2xl shadow-2xl w-full ${sizes[size]} z-10`}>
+        <div className={`aurum-menu relative bg-white rounded-2xl shadow-2xl w-full ${sizes[size]} z-10`}>
           <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
             <h2 className="text-base font-semibold text-slate-900">{title}</h2>
             <button
