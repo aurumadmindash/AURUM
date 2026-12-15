@@ -1,3 +1,5 @@
+import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
+import MarketingFooter from '../../components/layout/MarketingFooter'
 import { Link } from 'react-router-dom'
 import { useCookieConsentStore } from '../../store/cookieConsentStore'
 
@@ -8,7 +10,7 @@ const inventory = [
 
 export default function CookieNoticePage() {
   const { enabled, hasChoice, setEnabled, openSettings } = useCookieConsentStore()
-  return <main className="min-h-screen bg-slate-50 px-5 py-12 text-navy-900">
+  return <div className="aurum-editorial ae-inner ae-legal"><AurumMarketingNav /><main className="min-h-screen px-5 py-12">
     <article className="mx-auto max-w-4xl rounded-2xl bg-white p-6 shadow-sm sm:p-10">
       <Link to="/" className="text-sm font-semibold text-slate-500">← Back to Aurum</Link>
       <p className="mt-8 text-sm font-bold uppercase tracking-widest text-amber-600">Aurum Project Controls</p>
@@ -32,5 +34,5 @@ export default function CookieNoticePage() {
       <section className="mt-8"><h2 className="text-lg font-semibold">6. Updates and contact</h2><p className="mt-2 text-sm leading-7 text-slate-600">We will review this notice and the associated controls before introducing a new storage purpose. Some narrowly defined uses may qualify for a statutory exception; where an exception requires clear information and a simple, free means of objection, we will provide them. We do not currently rely on a statistical-purposes exception for analytics. Advertising or cross-site tracking will only be activated where the required consent has been obtained.</p><p className="mt-3 text-sm leading-7 text-slate-600">For questions about cookies, storage or your choices, contact <a href="mailto:enquiries@aurumite.com" className="font-semibold underline">enquiries@aurumite.com</a>.</p></section>
       <nav aria-label="Legal pages" className="mt-8 flex flex-wrap gap-4 border-t border-slate-100 pt-5 text-xs font-semibold"><Link to="/legal/privacy">Privacy Notice</Link><Link to="/legal/cookies" aria-current="page">Cookie and Browser Storage Notice</Link><Link to="/legal/terms">Terms of Use</Link><Link to="/legal/business">Terms of Business</Link></nav>
     </article>
-  </main>
+  </main><MarketingFooter /></div>
 }

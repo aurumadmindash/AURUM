@@ -86,9 +86,9 @@ export default function PaymentPage() {
   let total: string
   try { total = new Intl.NumberFormat('en-GB', { style: 'currency', currency: invoice.currency }).format(invoice.total) }
   catch { total = `${invoice.currency} ${invoice.total.toFixed(2)}` }
-  return <div className="min-h-screen bg-slate-50 px-5 py-12"><div className="mx-auto max-w-xl rounded-2xl bg-white p-8 shadow-sm">
+  return <div className="ae-payment min-h-screen px-5 py-12"><div className="ae-payment-card mx-auto max-w-xl rounded-2xl bg-white p-8">
     <div className="text-sm font-bold text-amber-600">AURUM PROJECT CONTROLS</div>
-    <h1 className="mt-2 font-display text-3xl font-bold">Invoice {invoice.invoiceNumber}</h1>
+    <h1 className="mt-2 ae-document-heading">Invoice {invoice.invoiceNumber}</h1>
     {invoice.status === 'PAID' && <div role="status" className="mt-5 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-700">Payment confirmed. Thank you.</div>}
     <div className="mt-7 space-y-3 border-y py-6 text-sm">
       <div className="flex justify-between gap-4"><span>Client</span><b>{invoice.clientName}</b></div>

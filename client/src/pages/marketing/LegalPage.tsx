@@ -1,3 +1,5 @@
+import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
+import MarketingFooter from '../../components/layout/MarketingFooter'
 import CookieNoticePage from './CookieNoticePage'
 import { Link, useParams } from 'react-router-dom'
 
@@ -35,7 +37,7 @@ export default function LegalPage() {
   const { type = 'privacy' } = useParams()
   if (type === 'cookies') return <CookieNoticePage />
   const page = content[type] || content.privacy
-  return <main className="min-h-screen bg-slate-50 px-5 py-12 text-navy-900">
+  return <div className="aurum-editorial ae-inner ae-legal"><AurumMarketingNav /><main className="min-h-screen px-5 py-12">
     <article className="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-sm sm:p-10">
       <Link to="/" className="text-sm font-semibold text-slate-500">← Back to Aurum</Link>
       <p className="mt-8 text-sm font-bold uppercase tracking-widest text-amber-600">Aurum Project Controls</p>
@@ -50,5 +52,5 @@ export default function LegalPage() {
         {Object.entries(content).map(([key, value]) => <Link key={key} to={`/legal/${key}`} aria-current={type === key ? 'page' : undefined} className="hover:underline">{value.title}</Link>)}
       </nav>
     </article>
-  </main>
+  </main><MarketingFooter /></div>
 }

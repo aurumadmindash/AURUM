@@ -1,3 +1,5 @@
+import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
+import MarketingFooter from '../../components/layout/MarketingFooter'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronLeft, ChevronRight, Download, ZoomIn, ZoomOut } from 'lucide-react'
@@ -19,10 +21,10 @@ function SampleViewer({ data }: { data: typeof samples['2'] }) {
   const [zoom, setZoom] = useState(100)
   const [failedPage, setFailedPage] = useState<number | null>(null)
   const button = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-navy-900 disabled:opacity-40'
-  return <main className="min-h-screen bg-surface-100 px-4 py-6 text-navy-900 sm:px-8">
+  return <div className="aurum-editorial ae-inner ae-document"><AurumMarketingNav /><main className="min-h-screen px-4 py-10 sm:px-8">
     <div className="mx-auto max-w-6xl">
       <Link to="/#deliverables" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><ArrowLeft size={18} /> Back to samples</Link>
-      <h1 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">{data.title}</h1>
+      <h1 className="ae-document-heading mt-4">{data.title}</h1>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">{data.description}</p>
       <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap">
         <a href={`/samples/${data.file}.pdf`} download className={button}><Download size={17} /> Download PDF</a>
@@ -44,5 +46,5 @@ function SampleViewer({ data }: { data: typeof samples['2'] }) {
         {failedPage === page ? <p role="alert" className="bg-white p-6 text-sm">This page could not load. You can download the PDF above to read the full sample.</p> : <img key={page} src={`/samples/previews/${data.file}/page-${page}.webp`} alt={`${data.title}, page ${page} of ${data.pages}. Full document text is available in the PDF download.`} width={1684} height={1190} className="h-auto max-w-none bg-white" style={{ width: `${zoom}%` }} onError={() => setFailedPage(page)} />}
       </div>
     </div>
-  </main>
+  </main><MarketingFooter /></div>
 }

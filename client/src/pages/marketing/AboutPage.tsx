@@ -6,27 +6,27 @@ import { ArrowRight } from 'lucide-react'
 
 export default function AboutPage() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
-  return <div className="min-h-screen bg-surface-50 text-navy-900">
+  return <div className="aurum-editorial ae-inner ae-about">
     <AurumMarketingNav />
-    <main>
-      <section id="about" className="scroll-mt-20 bg-surface-100 px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="max-w-4xl">
-            <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[.22em] text-amber-800">About Aurum</p>
+    <main className="ae-inner-main">
+      <section id="about" className="ae-about-section">
+        <div className="ae-container">
+          <div className="ae-about-intro">
+            <p className="ae-kicker">About Aurum</p>
             <h1 className="font-display text-4xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Aurum Project Controls</h1>
             <p className="mt-4 text-sm font-semibold text-amber-800">Quantity surveying <span className="mx-2" aria-hidden="true">|</span> Estimating <span className="mx-2" aria-hidden="true">|</span> Commercial support</p>
             <p className="mt-6 text-base leading-8 text-slate-600">Aurum Project Controls is a founder-led quantity surveying and estimating practice based in Aberdeen. We help building contractors and specialist subcontractors turn drawings and scope information into clear quantities, tender estimates and commercial documents. Each assignment starts with an agreed scope, deliverables, programme and fee.</p>
           </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div className="ae-about-columns">
             <div>
-              <h3 className="font-display text-2xl font-semibold">Meet the founder</h3>
+              <p className="ae-kicker">The practice</p><h2 className="ae-inner-heading">Meet the founder</h2>
               <p className="mt-4 text-sm leading-7 text-slate-600">Jeremiah Elisha Gwani brings more than 12 years of quantity surveying experience, primarily from contractor and consultancy work in Nigeria. His work has covered measurement, Bills of Quantities, tender preparation and analysis, procurement, valuations, variations, cost reporting and final accounts across building, healthcare and services-intensive projects.</p>
               <p className="mt-4 text-sm leading-7 text-slate-600">Jeremiah holds a bachelor’s degree in Quantity Surveying from Ahmadu Bello University, Zaria, and a Professional Diploma in NEC Contracts. He is a Member of the Nigerian Institute of Quantity Surveyors (MNIQS) and a Registered Quantity Surveyor in Nigeria (RQS). He is based in Aberdeen and leads Aurum’s client discussions and commercial work.</p>
-              <h3 className="mt-8 font-display text-2xl font-semibold">Experience Jeremiah brings</h3>
+              <h3 className="ae-inner-subheading mt-8 font-display text-2xl font-semibold">Experience Jeremiah brings</h3>
               <p className="mt-4 text-sm leading-7 text-slate-600">In previous consultancy roles, Jeremiah worked on subcontract packages, payment valuations, procurement and final accounts. This is his founder experience from earlier employment. Aurum assignments will be identified separately as they are delivered and approved for disclosure.</p>
             </div>
-            <div className="rounded-2xl border border-black/[.06] bg-white p-6 sm:p-8">
-              <h3 className="font-display text-2xl font-semibold">How Aurum can help</h3>
+            <div className="ae-about-panel">
+              <p className="ae-kicker">Our services</p><h2 className="ae-inner-heading">How Aurum can help</h2>
               <ul className="mt-5 space-y-5 text-sm leading-7 text-slate-600">
                 <li><span className="font-semibold text-navy-900">Quantity take-offs and Bills of Quantities</span> — measured, structured information for pricing and review.</li>
                 <li><span className="font-semibold text-navy-900">Tender estimating and analysis</span> — labour, materials, plant, subcontractors and preliminaries set out with clear assumptions.</li>
@@ -35,7 +35,7 @@ export default function AboutPage() {
               <h3 className="mt-8 border-t border-slate-100 pt-7 font-display text-2xl font-semibold">Service area and contact</h3>
               <a href="tel:+447873933154" className="mt-4 inline-flex min-h-11 items-center font-semibold text-amber-800 hover:underline">Call +44 7873 933154</a>
               <p className="mt-4 text-sm leading-7 text-slate-600">Based in Aberdeen, Scotland. Project enquiries from Aberdeen, Aberdeenshire and elsewhere in the UK are considered by agreement, including work delivered remotely. To discuss a tender or commercial support requirement, send the project details through <Link to="/request-quote" className="font-semibold text-navy-900 underline underline-offset-4">www.aurumite.com/request-quote</Link>.</p>
-              <Link to="/request-quote" className="mt-7 inline-flex items-center gap-3 rounded-lg bg-navy-900 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-navy-800">Discuss your project <ArrowRight size={16}/></Link>
+              <Link to="/request-quote" className="ae-pill mt-7">Discuss your project <span><ArrowRight size={20}/></span></Link>
             </div>
           </div>
         </div>
