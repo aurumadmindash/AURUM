@@ -30,11 +30,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       disabled={disabled || loading}
-      className={`inline-flex items-center gap-2 font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`aurum-action inline-flex items-center gap-2 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
-      {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : icon}
-      {children}
+      {(loading || icon) && <span className="aurum-icon-swap" key={loading ? "loading" : "icon"}>{loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : icon}</span>}
+      <span className="aurum-text-state" data-busy={!!loading}>{children}</span>
     </button>
   ),
 )

@@ -36,12 +36,12 @@ export function KPICard({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-card p-5 hover:shadow-card-md transition-shadow">
+    <div className="aurum-reveal aurum-tilt bg-white rounded-xl border border-slate-200 shadow-card p-5 hover:shadow-card-md">
       <div className="flex items-start justify-between mb-3">
         <p className="text-xs font-medium text-slate-500 leading-snug">{label}</p>
         {icon && <span className="text-slate-300">{icon}</span>}
       </div>
-      <p className={`text-2xl font-semibold tracking-tight ${colors[color]}`}>{value}</p>
+      <p className={`text-2xl font-semibold tracking-tight ${colors[color]}`}><span key={String(value)} className="aurum-number">{value}</span></p>
       {sub && <p className="text-xs text-slate-400 mt-1">{sub}</p>}
     </div>
   )
