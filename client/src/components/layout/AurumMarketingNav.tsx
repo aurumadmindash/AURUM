@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { ArrowUp, Plus } from 'lucide-react'
+import useAurumSmoothScroll from '../../hooks/useAurumSmoothScroll'
+import type Lenis from 'lenis'
 import './aurum-marketing-nav.css'
 
 const items = [
@@ -14,14 +16,17 @@ const items = [
 ] as const
 const sectionIds = ['services', 'deliverables', 'how', 'pricing', 'contact']
 
-function scrollToSection(hash: string, instant = false) {
+function scrollToSection(hash: string, instant = false, lenis?: Lenis | null) {
   if (!hash) return
   let id = hash.slice(1)
   try { id = decodeURIComponent(id) } catch { return }
   const target = document.getElementById(id)
   if (!target) return
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  target.scrollIntoView({ behavior: reduced || instant ? 'instant' : 'smooth', block: 'start' })
+  if (lenis && !reduced) {
+    const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+    lenis.scrollTo(Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), { immediate: instant })
+  } else target.scrollIntoView({ behavior: reduced || instant ? 'instant' : 'smooth', block: 'start' })
 }
 
 export default function AurumMarketingNav() {
@@ -29,6 +34,7 @@ export default function AurumMarketingNav() {
   const navigationType = useNavigationType()
   const { pathname, hash, key } = location
   const [open, setOpen] = useState(false)
+  const lenis = useAurumSmoothScroll(pathname, open)
   const [scrolled, setScrolled] = useState(false)
   const [showTop, setShowTop] = useState(false)
   const [section, setSection] = useState('')
@@ -44,8 +50,11 @@ export default function AurumMarketingNav() {
     const previous = priorPath.current
     priorPath.current = pathname
     const frame = requestAnimationFrame(() => {
-      if (pathname === '/' && hash) scrollToSection(hash, previous === null || previous !== pathname)
-      else if (navigationType !== 'POP' && (previous !== pathname || !hash)) window.scrollTo({ top: 0, behavior: 'instant' })
+      if (pathname === '/' && hash) scrollToSection(hash, previous === null || previous !== pathname, lenis.current)
+      else if (navigationType !== 'POP' && (previous !== pathname || !hash)) {
+        if (lenis.current) lenis.current.scrollTo(0, { immediate: true })
+        else window.scrollTo({ top: 0, behavior: 'instant' })
+      }
     })
     return () => cancelAnimationFrame(frame)
   }, [pathname, hash, key, navigationType])
@@ -107,10 +116,14 @@ export default function AurumMarketingNav() {
 
   const active = (href: string) => href.startsWith('/#') ? pathname === '/' && (section ? href === '/#' + section : hash === href.slice(1)) : pathname === href
   const follow = (href: string) => {
+    lenis.current?.reset()
     setOpen(false)
-    if (pathname + hash === href && href.startsWith('/#')) requestAnimationFrame(() => scrollToSection(href.slice(1)))
+    if (pathname + hash === href && href.startsWith('/#')) requestAnimationFrame(() => scrollToSection(href.slice(1), false, lenis.current))
   }
-  const top = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  const top = () => {
+    if (lenis.current) lenis.current.scrollTo(0)
+    else window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
   return <>
     <div className="aurum-nav-spacer" aria-hidden="true"/>
     <div ref={shell} role={open ? 'dialog' : undefined} aria-modal={open || undefined} aria-label={open ? 'Site navigation' : undefined}>
@@ -125,7 +138,7 @@ export default function AurumMarketingNav() {
           <button type="button" ref={toggle} className={`aurum-nav-toggle ${open ? 'is-open' : ''}`} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="aurum-navigation-panel" onClick={() => setOpen(v => !v)}><span/><span/></button>
         </div>
       </header>
-      <div ref={panel} id="aurum-navigation-panel" aria-hidden={!open} className={`aurum-nav-panel ${open ? 'is-open' : ''}`}>
+      <div ref={panel} id="aurum-navigation-panel" data-lenis-prevent aria-hidden={!open} className={`aurum-nav-panel ${open ? 'is-open' : ''}`}>
         <div className="aurum-nav-inner">
           <nav aria-label="Expanded navigation">
             {items.map(({ label, href }, i) => <Link to={href} key={href} tabIndex={open ? 0 : -1} aria-current={active(href) ? 'page' : undefined} style={{ transitionDelay: open ? `${75 + i * 45}ms` : '0ms' }} onClick={() => follow(href)}><span className="aurum-nav-index">{String(i+1).padStart(2,'0')}</span><span>{label}</span><Plus size={29} aria-hidden="true"/></Link>)}
