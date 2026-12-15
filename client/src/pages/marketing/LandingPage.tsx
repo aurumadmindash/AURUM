@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock3, FileCheck2, FileSpreadsheet, HardHat, Ruler, Calculator, ClipboardCheck, Briefcase, Layers3, ShieldCheck, Building2, UploadCloud, Pause, Play } from 'lucide-react'
 import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
 import MarketingFooter from '../../components/layout/MarketingFooter'
@@ -58,7 +58,7 @@ function SampleShowcase() {
         e.preventDefault(); setSelected(next); buttons.current[next]?.focus()
       }}><span>{item.title}</span><small>Sample {item.id} / {item.pages} pages</small></button>)}
     </div><div className="ae-sample-links">{boqSamples.map(item => <Link key={item.id} to={`/boq-samples/${item.id}`}>Read sample {item.id} <ArrowUpRight size={15}/></Link>)}</div></div>
-    <div className="ae-sample-panel" id="ae-sample-panel" role="tabpanel" aria-labelledby={`ae-tab-${selected}`} tabIndex={0}>
+    <div className="ae-sample-panel aurum-stack-item" id="ae-sample-panel" role="tabpanel" aria-labelledby={`ae-tab-${selected}`} tabIndex={0}>
       <div key={sample.id} className="ae-sample-swap"><div className="ae-sample-bar"><span>Sample {sample.id} / {sample.pages} pages</span><Link to={`/boq-samples/${sample.id}`}>View full document <ArrowUpRight size={16}/></Link></div>
         <Link to={`/boq-samples/${sample.id}`} aria-label={`View sample ${sample.id}: ${sample.title}`} className="ae-sample-preview"><img src={`/samples/previews/${sample.preview}/page-1.webp`} alt={`First page of the ${sample.title.toLowerCase()} sample`} loading="lazy" width={1684} height={1190}/><span>Explore the sample <ArrowUpRight size={18}/></span></Link>
         <div className="ae-sample-description"><div><h3>{sample.title}</h3><p>{sample.description}</p></div><Link to={`/boq-samples/${sample.id}`} className="ae-pill" aria-label={`Read sample ${sample.id}`}>View sample <span><ArrowUpRight size={20}/></span></Link></div></div>
@@ -67,14 +67,10 @@ function SampleShowcase() {
 }
 
 export default function LandingPage() {
-  const { hash } = useLocation()
   const root = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' })
-  }, [hash])
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const sync = () => setReduced(preference.matches)
@@ -87,6 +83,25 @@ export default function LandingPage() {
     if (paused || reduced) el.pause()
     else void el.play().catch(() => {})
   }, [paused, reduced])
+  useEffect(() => {
+    const section = root.current?.querySelector<HTMLElement>('.ae-timeline')
+    if (!section) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const draw = () => {
+      frame = 0
+      const bounds = section.getBoundingClientRect()
+      const progress = preference.matches ? 1 : Math.max(0, Math.min(1, (window.innerHeight * .86 - bounds.top) / Math.max(1, bounds.height + window.innerHeight * .18)))
+      section.style.setProperty('--ae-process-progress', String(progress))
+      section.querySelectorAll('li').forEach((step, i) => step.setAttribute('data-active', String(progress * 4 >= i + .25)))
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(draw) }
+    draw()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    preference.addEventListener('change', queue)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); preference.removeEventListener('change', queue) }
+  }, [])
   useEffect(() => {
     if (!root.current || !('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(entries => {
@@ -104,26 +119,25 @@ export default function LandingPage() {
         </div>
         <div className="ae-container ae-hero-inner">
           <div className="ae-hero-copy">
-            <p className="ae-kicker">Flexible commercial support for construction</p>
-            <h1 id="ae-hero-title">More time <em>building.</em><br/>Less time measuring<span>.</span></h1>
+            <h1 id="ae-hero-title"><span className="ae-hero-line"><span>More time <em>building.</em></span></span><span className="ae-hero-line"><span>Less time measuring<span className="ae-gold-period">.</span></span></span></h1>
             <p className="ae-hero-description">Outsourced estimating and quantity surveying for contractors who need reliable numbers, clear documents and extra capacity when tenders come in.</p>
-            <div className="ae-actions"><QuoteLink light>Send your drawings</QuoteLink><a href="#services" className="ae-pill ae-pill-ghost">Explore our services<span><ArrowDown size={21}/></span></a></div>
+            <div className="ae-actions"><QuoteLink light>Send your drawings</QuoteLink><Link to="/#services" className="ae-pill ae-pill-ghost">Explore our services<span><ArrowDown size={21}/></span></Link></div>
             <div className="ae-hero-benefits">{['Fixed-fee quotations','Flexible extra capacity','Commercial support across projects'].map(item => <span key={item}><CheckCircle2 size={16}/>{item}</span>)}</div>
           </div>
-          <aside className="ae-tender-card" aria-label="Example tender package">
+          <aside className="ae-tender-card aurum-tilt" aria-label="Example tender package">
             <div className="ae-tender-top"><div><p className="ae-mini">A clearer way to tender</p><h2>Your tender package</h2></div><FileCheck2 size={27}/></div>
             {[{name:'Architectural drawings',meta:'PDF · Drawings & revisions'},{name:'Specification & scope',meta:'Project information'},{name:'Tender BoQ',meta:'Excel · Quantities & pricing'}].map(file => <div className="ae-tender-file" key={file.name}><FileSpreadsheet size={19}/><div><strong>{file.name}</strong><small>{file.meta}</small></div><Check size={17}/></div>)}
             <div className="ae-tender-success"><ShieldCheck size={23}/><div><strong>Scope agreed before work starts</strong><small>Deliverables · Programme · Fixed fee</small></div><ArrowUpRight size={18}/></div>
             <p className="ae-tender-note"><Clock3 size={15}/> When workload peaks — add capacity without another full-time hire.</p>
           </aside>
-          <div className="ae-hero-bottom"><div>{services.map(item => <span key={item.title}>{item.title}</span>)}</div><a href="#services" className="ae-scroll">Scroll to explore <ArrowDown size={16}/></a>{!reduced && <button type="button" aria-label={paused ? 'Play hero video' : 'Pause hero video'} aria-pressed={paused} onClick={() => setPaused(p => !p)}>{paused ? <Play size={15}/> : <Pause size={15}/>} {paused ? 'Play' : 'Pause'} motion</button>}</div>
+          <div className="ae-hero-bottom"><div>{services.map(item => <span key={item.title}>{item.title}</span>)}</div><Link to="/#services" className="ae-scroll">Scroll to explore <ArrowDown size={16}/></Link>{!reduced && <button type="button" aria-label={paused ? 'Play hero video' : 'Pause hero video'} aria-pressed={paused} onClick={() => setPaused(p => !p)}>{paused ? <Play size={15}/> : <Pause size={15}/>} {paused ? 'Play' : 'Pause'} motion</button>}</div>
         </div>
       </section>
 
       <section id="services" className="ae-section ae-dark ae-services">
         <div className="ae-container">
           <SectionHeading kicker="What we do" title="Commercial support that moves work forward" detail="Get the support you need for the tender in front of you—without adding a permanent role to your payroll."/>
-          <ol className="ae-service-list">{services.map(({ icon: Icon, number, title, text, image, tag }) => <li key={title} data-aurum-reveal><Link to="/request-quote" className="ae-service-row" aria-label={`Discuss your project: ${title}`}><span className="ae-service-number">{number}</span><div className="ae-service-name"><Icon size={23} aria-hidden="true"/><h3>{title}</h3><span>{tag}</span></div><p>{text}</p><div className="ae-service-image"><img src={image} alt={title} loading="lazy" decoding="async"/></div><span className="ae-service-arrow"><ArrowUpRight size={24}/></span></Link></li>)}</ol>
+          <ol className="ae-service-list">{services.map(({ icon: Icon, number, title, text, image, tag }) => <li key={title} data-aurum-reveal><Link to="/request-quote" className="ae-service-row aurum-organic-shimmer" aria-label={`Discuss your project: ${title}`}><span className="ae-service-number">{number}</span><div className="ae-service-name"><Icon size={23} aria-hidden="true"/><h3>{title}</h3><span>{tag}</span></div><p>{text}</p><div className="ae-service-image"><img src={image} alt={title} loading="lazy" decoding="async"/></div><span className="ae-service-arrow"><ArrowUpRight size={24}/></span></Link></li>)}</ol>
         </div>
       </section>
 
@@ -147,7 +161,7 @@ export default function LandingPage() {
       <section id="pricing" className="ae-section ae-paper ae-rounded">
         <div className="ae-container">
           <SectionHeading kicker="Straightforward pricing" title="Fixed-fee work. Agreed before we start" detail="Every project is different. We review your drawings, scope and deadline, then agree the deliverables, programme and professional fee before work starts."/>
-          <div className="ae-price-grid">{pricing.map((price,i) => <article className="ae-price" key={price.title} data-aurum-reveal><span className="ae-mini">0{i+1} / Service</span><h3>{price.title}</h3><div><small>From</small><p>£{price.amount}{price.monthly && <span>/month</span>}</p></div><p>{price.description}</p><Link to="/request-quote" className="ae-text-link">Discuss this service <ArrowUpRight size={19}/></Link></article>)}</div>
+          <div className="ae-price-grid">{pricing.map((price,i) => <article className="ae-price aurum-stack-item" key={price.title} data-aurum-reveal><span className="ae-mini">0{i+1} / Service</span><h3>{price.title}</h3><div><small>From</small><p className="ae-price-number">£{price.amount}{price.monthly && <span>/month</span>}</p></div><p>{price.description}</p><Link to="/request-quote" className="ae-text-link aurum-learn-more">Discuss this service <ArrowUpRight size={19}/></Link></article>)}</div>
           <div className="ae-pricing-foot"><p className="ae-disclaimer">Starting fees are indicative. Your final quotation confirms the scope, deliverables, programme and any applicable VAT.</p><QuoteLink>Request a quotation</QuoteLink></div>
         </div>
       </section>

@@ -1,11 +1,9 @@
 import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
 import MarketingFooter from '../../components/layout/MarketingFooter'
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
 export default function AboutPage() {
-  useEffect(() => { window.scrollTo(0, 0) }, [])
   return <div className="aurum-editorial ae-inner ae-about">
     <AurumMarketingNav />
     <main className="ae-inner-main">

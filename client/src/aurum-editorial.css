@@ -195,3 +195,27 @@
 @media(max-width:1000px){.ae-about-columns,.ae-quote-layout{grid-template-columns:1fr}.ae-quote-aside{position:relative;top:auto;min-height:440px;height:auto}.ae-quote-aside>div:last-child{gap:32px}}
 @media(max-width:640px){.ae-about-intro h1{font-size:clamp(44px,12vw,64px)}.ae-about-columns :is(p,li):not(.ae-kicker){font-size:15px}.ae-quote-layout{padding-top:26px}.ae-quote-aside{min-height:400px}.ae-quote-form>section{padding:18px}.ae-payment-card{padding:22px}}
 @media(prefers-reduced-motion:reduce){.ae-inner *,.ae-payment *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Navigation polish, non-blocking scroll reveals, and visual rhythm. */
+.ae-hero-line{display:block;color:white!important;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ae-hero-line>span{display:block;animation:ae-line-in .85s var(--ae-ease) both}
+.ae-hero-line:nth-child(2)>span{animation-delay:.12s}
+.ae-gold-period{color:var(--ae-gold)}
+.ae-hero-copy{animation:none}
+.ae-hero-description{animation:ae-enter .75s .2s var(--ae-ease) both}
+.ae-hero-copy .ae-actions{animation:ae-enter .75s .29s var(--ae-ease) both}
+.ae-hero-benefits{animation:ae-enter .75s .37s var(--ae-ease) both}
+@keyframes ae-line-in{from{transform:translateY(105%);opacity:.4}to{transform:translateY(0);opacity:1}}
+.ae-timeline{--ae-process-progress:0}
+.ae-timeline:before{content:'';position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--ae-gold);transform:scaleX(var(--ae-process-progress));transform-origin:left;transition:transform .16s linear}
+.ae-step-dot{background:var(--ae-night);border-color:#a3b0c6;box-shadow:none;transition:background .35s,border-color .35s,box-shadow .35s}
+.ae-timeline li[data-active=true] .ae-step-dot{background:var(--ae-gold);border-color:var(--ae-gold);box-shadow:0 0 0 5px #fbbf2424}
+.ae-in-view .ae-price-number{animation:ae-number-pop .5s var(--ae-ease) both}
+@keyframes ae-number-pop{0%{transform:translateY(7px) scale(.96);opacity:.6}70%{transform:translateY(-1px) scale(1.015);opacity:1}100%{transform:none}}
+.ae-success-mark{position:relative}
+.ae-service-row{position:relative;isolation:isolate}
+.ae-tender-card{transition:transform .35s var(--ae-ease),box-shadow .35s}
+@media(hover:hover) and (pointer:fine){.ae-tender-card:hover{transform:perspective(1000px) rotateX(1.2deg) rotateY(-1.4deg) translateY(-3px)}.ae-service-row:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 40%,#fbbf2414,transparent 58%);opacity:0;z-index:-1;transition:opacity .4s}.ae-service-row:hover:after{opacity:1}.ae-sample-panel{transition:box-shadow .35s,transform .35s}.ae-sample-panel:hover{box-shadow:0 5px 0 -1px #e0e4e9,0 10px 0 -2px #ebedf0,0 20px 36px -15px #0f1f4b33}}
+@media(max-width:1000px){.ae-timeline:before{display:none}}
+@media(max-width:640px){.ae-hero-line{overflow:visible}.ae-hero-line>span{animation:ae-enter .65s var(--ae-ease) both}.ae-hero h1{font-size:clamp(39px,10.5vw,61px)}}
+@media(prefers-reduced-motion:reduce){.ae-hero-line>span,.ae-hero-description,.ae-hero-benefits,.ae-hero-copy .ae-actions,.ae-price-number{animation:none!important;transform:none!important}.ae-timeline:before{transform:scaleX(1);transition:none}.ae-timeline .ae-step-dot{background:var(--ae-gold);border-color:var(--ae-gold)}}
