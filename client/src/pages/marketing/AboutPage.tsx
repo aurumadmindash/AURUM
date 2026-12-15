@@ -1,3 +1,4 @@
+import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
 import MarketingFooter from '../../components/layout/MarketingFooter'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,21 +7,7 @@ import { ArrowRight } from 'lucide-react'
 export default function AboutPage() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return <div className="min-h-screen bg-surface-50 text-navy-900">
-    <header className="bg-navy-900 px-5 py-4 text-white sm:px-8 lg:px-10">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3" aria-label="Aurum Project Controls home">
-          <img src="/logo-light.png" alt="Aurum" className="h-12 w-12" />
-          <div><div className="font-display text-[17px] font-extrabold tracking-[.13em]">AURUM</div><div className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.28em] text-white/55">Project Controls</div></div>
-        </Link>
-        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-5 text-sm font-semibold">
-          <Link to="/" className="hover:text-amber-300">Home</Link>
-          <Link to="/#services" className="hover:text-amber-300">Services</Link>
-          <Link to="/#deliverables" className="hover:text-amber-300">Samples</Link>
-          <Link to="/about" aria-current="page" className="text-amber-300">About Aurum</Link>
-          <Link to="/request-quote" className="rounded-lg bg-amber-400 px-4 py-3 text-xs font-bold text-navy-900 hover:bg-amber-300">Request a quote</Link>
-        </nav>
-      </div>
-    </header>
+    <AurumMarketingNav />
     <main>
       <section id="about" className="scroll-mt-20 bg-surface-100 px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-[1400px]">

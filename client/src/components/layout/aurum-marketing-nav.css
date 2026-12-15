@@ -1,0 +1,38 @@
+/* Arlotech HeaderV2 styling, adapted to Aurum's brand and isolated from the dashboard. */
+.aurum-nav-header{position:fixed;inset:0 0 auto;z-index:70;height:90px;padding:18px 3%;display:flex;align-items:center;gap:32px;background:rgba(15,31,75,.97);transition:height .35s,background .35s,border .35s;border-bottom:1px solid transparent}.aurum-nav-scrolled{height:76px;background:rgba(15,31,75,.91);backdrop-filter:blur(18px);border-bottom-color:rgba(255,255,255,.16)}.aurum-nav-brand{display:flex;align-items:center;gap:11px;font:700 29px/1 inherit;letter-spacing:-1.7px;position:relative;z-index:3}.aurum-nav-location{font-size:12px;line-height:1.7;letter-spacing:.08em;border-left:1px solid rgba(255,255,255,.16);padding-left:25px;color:rgba(255,255,255,.65)}.aurum-nav-location b{font-weight:400}.aurum-nav-desktop{display:flex;gap:35px;margin-left:auto;margin-right:auto}.aurum-nav-desktop a{position:relative;height:22px;overflow:hidden;font-size:14px}.aurum-nav-desktop a span{display:block;transition:transform .35s cubic-bezier(.22,1,.36,1);line-height:22px}.aurum-nav-desktop a:hover span{transform:translateY(-22px);color:#fbbf24}.aurum-nav-desktop a[aria-current=page]{color:#fbbf24}.aurum-nav-actions{display:flex;gap:24px;align-items:center;position:relative;z-index:3}.aurum-nav-cta{min-height:42px;padding:5px 5px 5px 20px;gap:21px;font-size:13px}.aurum-nav-cta>span{width:32px;height:32px;display:grid;place-items:center;background:#fbbf24;border-radius:50%;transition:transform .3s}.aurum-nav-cta:hover>span{transform:rotate(90deg);background:#fff;color:#fbbf24}.aurum-nav-toggle{background:none;width:34px;height:40px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0}.aurum-nav-toggle>span{height:1px;width:28px;background:#fff;display:block;transition:transform .35s,width .35s}.aurum-nav-toggle>span:last-child{width:20px;align-self:flex-end}.aurum-nav-toggle.is-open>span:first-child{transform:translateY(4.5px) rotate(45deg)}.aurum-nav-toggle.is-open>span:last-child{transform:translateY(-4.5px) rotate(-45deg);width:28px}.aurum-nav-panel{position:fixed;inset:0;z-index:60;background:#0f1f4b;overflow:auto;min-height:100svh;padding:145px 6% 40px}.aurum-nav-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:15%;position:relative;z-index:2}.aurum-nav-inner>nav{display:flex;flex-direction:column}.aurum-nav-inner>nav>a{font:400 clamp(3.5rem,6vw,6rem)/1.15 inherit;letter-spacing:-.055em;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between}.aurum-nav-inner>nav>a:hover{color:#fbbf24}.aurum-nav-aside{padding-top:30px}.aurum-nav-aside h2{font:400 clamp(3rem,4vw,4.5rem)/1.02 inherit;letter-spacing:-.045em;margin-bottom:35px}.aurum-nav-aside h2 i{color:#fbbf24}.aurum-nav-aside>a{display:block;font-size:16px;margin:18px 0}.aurum-nav-aside>p:last-child{color:rgba(255,255,255,.65);font-size:14px;line-height:1.8;margin-top:40px}.aurum-nav-word{display:block;font:800 20vw/.9 inherit;letter-spacing:-.08em;color:#fbbf24;opacity:.08;margin-top:35px;pointer-events:none}
+.aurum-nav-spacer{height:90px}
+.aurum-nav-header,.aurum-nav-panel{color:#fff}
+.aurum-nav-header.aurum-nav-open{background:#0f1f4b}
+.aurum-nav-brand{flex-shrink:0;gap:8px;color:#fff;text-decoration:none;letter-spacing:0}
+.aurum-nav-brand img{width:48px;height:48px;object-fit:contain}
+.aurum-nav-brand strong{display:block;font-size:18px;font-weight:800;letter-spacing:.13em}
+.aurum-nav-brand small{display:block;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-top:4px;color:rgba(255,255,255,.7)}
+.aurum-nav-location{white-space:nowrap;font-size:10px}
+.aurum-nav-desktop a{white-space:nowrap;color:#fff}
+.aurum-nav-desktop a:focus-visible span{transform:translateY(-22px);color:#fbbf24}
+.aurum-nav-actions{margin-left:auto;flex-shrink:0}
+.aurum-nav-cta{display:inline-flex;align-items:center;background:#fbbf24;color:#0f1f4b;border-radius:999px;font-weight:700;white-space:nowrap}
+.aurum-nav-cta>span{background:#0f1f4b;color:white}
+.aurum-nav-cta:hover>span{color:#0f1f4b}
+.aurum-nav-toggle{border:0;cursor:pointer;flex-shrink:0}
+.aurum-nav-toggle:focus-visible,.aurum-nav-header a:focus-visible,.aurum-nav-panel a:focus-visible{outline:2px solid #fbbf24;outline-offset:4px}
+.aurum-nav-panel{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;overscroll-behavior:contain;transition:clip-path .55s cubic-bezier(.76,0,.24,1),visibility 0s .55s}
+.aurum-nav-panel.is-open{clip-path:inset(0);visibility:visible;pointer-events:auto;transition:clip-path .55s cubic-bezier(.76,0,.24,1),visibility 0s}
+.aurum-nav-inner{gap:12%}
+.aurum-nav-inner>nav{min-width:0}
+.aurum-nav-inner>nav>a{font-family:inherit;font-weight:500;font-size:clamp(2.1rem,4.3vw,5rem);gap:12px;color:white;opacity:0;transform:translateY(65px);transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s,color .2s}
+.aurum-nav-panel.is-open .aurum-nav-inner>nav>a{opacity:1;transform:translateY(0)}
+.aurum-nav-inner>nav>a:hover,.aurum-nav-inner>nav>a[aria-current=page]{color:#fbbf24}
+.aurum-nav-inner>nav>a svg{flex-shrink:0;transition:transform .3s}
+.aurum-nav-inner>nav>a:hover svg{transform:rotate(90deg)}
+.aurum-nav-aside{min-width:0}
+.aurum-nav-aside h2{font-family:inherit;font-weight:500}
+.aurum-nav-aside>a{overflow-wrap:anywhere}
+.aurum-nav-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#fbbf24;margin-bottom:22px}
+#services,#how,#pricing,#deliverables,#contact{scroll-margin-top:90px}
+@media(min-width:1700px){.aurum-nav-header{padding-inline:5%}}
+@media(max-width:1250px){.aurum-nav-location{display:none}.aurum-nav-desktop{gap:25px}.aurum-nav-header{gap:24px}}
+@media(max-width:880px){.aurum-nav-desktop{display:none}}
+@media(max-width:700px){.aurum-nav-spacer{height:74px}.aurum-nav-header,.aurum-nav-header.aurum-nav-scrolled{height:74px;padding:15px 5%;gap:12px}.aurum-nav-brand{gap:6px}.aurum-nav-brand img{width:40px;height:40px}.aurum-nav-brand strong{font-size:16px}.aurum-nav-brand small{font-size:8px;letter-spacing:.12em}.aurum-nav-actions{gap:12px}.aurum-nav-cta{font-size:12px;min-height:38px;gap:8px;padding-left:12px}.aurum-nav-cta>span{width:27px;height:27px}.aurum-nav-toggle{width:28px}.aurum-nav-toggle>span{width:24px}.aurum-nav-toggle>span:last-child{width:17px}.aurum-nav-toggle.is-open>span:last-child{width:24px}.aurum-nav-panel{padding:106px 6% 30px}.aurum-nav-inner{display:block}.aurum-nav-inner>nav>a{font-size:clamp(28px,7.8vw,48px);padding:10px 0}.aurum-nav-inner>nav>a svg{width:24px;height:24px}.aurum-nav-aside{padding-top:36px}.aurum-nav-aside h2{display:none}.aurum-nav-aside>p:last-child{margin-top:22px}.aurum-nav-word{margin-top:50px}#services,#how,#pricing,#deliverables,#contact{scroll-margin-top:82px}}
+@media(max-width:360px){.aurum-nav-header{padding-inline:12px}.aurum-nav-brand img{width:32px;height:32px}.aurum-nav-brand strong{font-size:15px}.aurum-nav-brand small{font-size:7px}.aurum-nav-actions{gap:8px}.aurum-nav-cta{font-size:11px;padding-left:9px;gap:5px}.aurum-nav-toggle{width:24px}}
+@media(prefers-reduced-motion:reduce){.aurum-nav-header,.aurum-nav-panel,.aurum-nav-inner>nav>a,.aurum-nav-toggle>span,.aurum-nav-desktop a span,.aurum-nav-cta>span{transition:none!important}.aurum-nav-inner>nav>a{transform:none!important}.aurum-nav-cta:hover>span,.aurum-nav-inner>nav>a:hover svg{transform:none!important}}

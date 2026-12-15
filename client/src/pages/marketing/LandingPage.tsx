@@ -2,11 +2,12 @@ import MarketingFooter from '../../components/layout/MarketingFooter'
 import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock3, FileCheck2,
-  FileSpreadsheet, HardHat, Menu, Ruler, Calculator, ClipboardCheck,
-  Briefcase, Layers3, ShieldCheck, Sparkles, X, Building2, UploadCloud,
+  FileSpreadsheet, HardHat, Ruler, Calculator, ClipboardCheck,
+  Briefcase, Layers3, ShieldCheck, Sparkles, Building2, UploadCloud,
   MoveRight,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import AurumMarketingNav from '../../components/layout/AurumMarketingNav'
 
 const media = {
   hero: '/landing/aurum-hero-site.jpg',
@@ -36,54 +37,12 @@ const process = [
 ]
 
 export default function LandingPage() {
-  const [open, setOpen] = useState(false)
-  const [navigation, setNavigation] = useState({ floating: false, visible: true })
   const { hash } = useLocation()
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }, [hash])
-  useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 1023px)')
-    let previousY = window.scrollY
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const currentY = Math.max(0, window.scrollY)
-      if (!mobile.matches || currentY <= 96) {
-        previousY = currentY
-        setNavigation(previous => previous.floating ? { floating: false, visible: true } : previous)
-        return
-      }
-      if (Math.abs(currentY - previousY) < 8) return
-      const visible = currentY > previousY
-      previousY = currentY
-      setNavigation(previous => previous.floating && previous.visible === visible ? previous : { floating: true, visible })
-    }
-    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    mobile.addEventListener('change', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      mobile.removeEventListener('change', onScroll)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
-  const navigationVisible = !navigation.floating || navigation.visible || open
   return <div className="min-h-screen overflow-x-clip bg-surface-50 text-navy-900 selection:bg-amber-300 selection:text-slate-950">
-    <div className="h-[77px] lg:h-auto">
-    <header {...(!navigationVisible ? { inert: '' } : {})} className={`z-50 border-b border-white/10 bg-navy-900/95 text-white backdrop-blur-xl transition-transform duration-200 motion-reduce:transition-none ${navigation.floating ? 'fixed inset-x-0 top-0 lg:relative' : 'relative'} ${navigationVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'}`}>
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3.5 lg:px-10">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Aurum Project Controls home">
-          <img src="/logo-light.png" alt="Aurum" className="h-12 w-12" />
-          <div><div className="font-display text-[17px] font-extrabold tracking-[.13em]">AURUM</div><div className="mt-0.5 text-[9px] font-semibold uppercase tracking-[.28em] text-white/55">Project Controls</div></div>
-        </Link>
-        <nav className="hidden items-center gap-7 text-[13px] font-medium text-white/75 lg:flex"><a className="transition hover:text-amber-300" href="#services">Services</a><a className="transition hover:text-amber-300" href="#how">How it works</a><a className="transition hover:text-amber-300" href="#pricing">Pricing</a><a className="transition hover:text-amber-300" href="#deliverables">Sample deliverables</a><Link className="transition hover:text-amber-300" to="/about">About Aurum</Link><a className="transition hover:text-amber-300" href="#contact">Contact</a></nav>
-        <div className="hidden items-center gap-4 sm:flex"><span className="hidden text-xs text-white/50 xl:block">Estimating · Quantity surveying · Commercial</span><Link to="/request-quote" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-navy-900 transition hover:-translate-y-0.5 hover:bg-amber-300">Send your drawings <ArrowUpRight size={15}/></Link></div>
-        <button type="button" className="rounded-lg border border-white/15 p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="mobile-navigation">{open ? <X size={21}/> : <Menu size={21}/>}</button>
-      </div>
-      {open && <div id="mobile-navigation" className="absolute inset-x-0 top-full max-h-[calc(100svh-77px)] overflow-y-auto border-t border-white/10 bg-navy-900 px-5 py-5 lg:hidden"><nav className="grid gap-4 text-sm font-semibold"><a href="#services" onClick={() => setOpen(false)}>Services</a><a href="#how" onClick={() => setOpen(false)}>How it works</a><a href="#pricing" onClick={() => setOpen(false)}>Pricing</a><a href="#deliverables" onClick={() => setOpen(false)}>Sample deliverables</a><Link to="/about" onClick={() => setOpen(false)}>About Aurum</Link><a href="#contact" onClick={() => setOpen(false)}>Contact</a><Link to="/request-quote" className="mt-1 rounded-lg bg-amber-400 px-4 py-3 text-center text-navy-900">Send your drawings <ArrowRight className="ml-2 inline" size={16}/></Link></nav></div>}
-    </header>
-    </div>
+    <AurumMarketingNav />
 
     <main>
       {/* Cinematic hero: video is progressive enhancement; poster remains the fallback. */}
