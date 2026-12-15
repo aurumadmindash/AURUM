@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 const linkClass = 'inline-flex min-h-10 items-center text-sm text-white/70 transition hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300'
 
 export default function MarketingFooter() {
-  return <footer className="bg-navy-950 px-5 text-white sm:px-8 lg:px-10">
+  return <footer className="ae-footer bg-navy-950 px-5 text-white sm:px-8 lg:px-10">
     <div className="mx-auto max-w-[1400px]">
       <div className="grid grid-cols-2 gap-x-5 gap-y-9 py-12 sm:gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-12 lg:py-16">
         <div className="col-span-2 min-w-0 sm:col-span-1">
@@ -44,6 +44,7 @@ export default function MarketingFooter() {
           <Link to="/request-quote" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-3 sm:w-auto rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-navy-950 transition hover:bg-amber-300">Request a quote <ArrowUpRight size={17} /></Link>
         </div>
       </div>
+      <div className="ae-footer-word" aria-hidden="true"><img src="/logo-light.png" alt="" width={144} height={144}/><span>AURUM</span></div>
       <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 lg:flex-row lg:items-center lg:justify-between">
         <p>© {new Date().getFullYear()} Aurum Project Controls. All rights reserved.</p>
         <nav aria-label="Footer legal" className="grid grid-cols-2 gap-x-5 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-6">
